@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المشروع العاشر: تصميم تجربة المستخدم (UX/UI) والتحسين التكراري</title>
+    <style>
+        /* تطبيق مبادئ CRAP: التباين (Contrast)، التكرار (Repetition)، المحاذاة (Alignment)، التقارب (Proximity) */
+        :root {
+            --primary: #1e3a8a;      /* أزرق داكن لتباين قوي */
+            --secondary: #0284c7;    /* أزرق متوسط */
+            --accent: #059669;       /* أخضر للأزرار التفاعلية */
+            --bg-light: #f8fafc;     /* خلفية فاتحة مريحة للعين */
+            --card-bg: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #475569;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+
+        /* شريط التنقل الثابت */
+        nav {
+            background-color: var(--primary);
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            margin: 0 12px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #7dd3fc;
+        }
+
+        /* الترويسة الرئيسية */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #ffffff;
+            padding: 3.5rem 1.5rem;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 15px 0;
+            font-size: 2rem;
+        }
+
+        .research-box {
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            max-width: 800px;
+            margin: 1.5rem auto 0;
+            padding: 1.2rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1.2rem;
+        }
+
+        /* تنسيق البطاقات (التكرار والمحاذاة) */
+        .card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            margin-bottom: 2rem;
+            border-top: 5px solid var(--secondary);
+        }
+
+        .card h2 {
+            color: var(--primary);
+            margin-top: 0;
+            font-size: 1.45rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.6rem;
+        }
+
+        /* شبكة العناصر المتقاربة (Proximity) */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1.2rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1rem;
+            margin-top: 1.2rem;
+        }
+
+        .sub-box {
+            background-color: #f1f5f9;
+            padding: 1.2rem;
+            border-radius: 8px;
+            border-right: 4px solid var(--secondary);
+        }
+
+        .sub-box h3 {
+            margin-top: 0;
+            color: var(--primary);
+            font-size: 1.15rem;
+        }
+
+        /* قسم التفاعل العملي (JS + Image) */
+        .demo-area {
+            background-color: #ecfdf5;
+            border: 2px dashed var(--accent);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .demo-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-js {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn-js:hover {
+            background-color: #047857;
+            transform: scale(1.03);
+        }
+
+        #dynamic-text {
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 1rem 0;
+            padding: 10px;
+            background: white;
+            border-radius: 6px;
+        }
+
+        footer {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط التنقل -->
+    <nav>
+        <a href="#tech">تقنيات الواجهة</a>
+        <a href="#ux">تخطيط UX</a>
+        <a href="#crap">مبادئ CRAP</a>
+        <a href="#eval">التقييم الكمي والنوعي</a>
+        <a href="#pdca">دورة PDCA</a>
+    </nav>
+
+    <!-- الترويسة وسؤال البحث الرئيس -->
+    <header>
+        <h1>المشروع العاشر: تصميم تجربة المستخدم (UX/UI) والتحسين التكراري</h1>
+        <p>تقنيات الواجهة الأمامية وتطبيق دورة التحسين المستمر لرفع رضا المستخدمين</p>
+        <div class="research-box">
+            <strong>سؤال البحث الرئيس:</strong><br>
+            إلى أي مدى يساعد تطبيق دورة التحسين المستمر (PDCA) على تحسين رضا المستخدمين عن واجهة ويب بسيطة مبنية بـ HTML و CSS و JavaScript؟
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- السؤال 1 + التطبيق العملي (HTML/CSS/JS + صورة) -->
+        <section class="card" id="tech">
+            <h2>1. وظيفة تقنيات بناء الواجهة الأمامية (HTML - CSS - JavaScript)</h2>
+            <div class="grid-3">
+                <div class="sub-box">
+                    <h3>HTML (البنية والهيكل)</h3>
+                    <p>تُعد الأساس الهيكلي للصفحة؛ حيث تحدد العناصر الأساسية مثل العناوين، الفقرات، الصور، الروابط، والأزرار.</p>
+                </div>
+                <div class="sub-box">
+                    <h3>CSS (المظهر والتنسيق)</h3>
+                    <p>تتحكم في الشكل البصري والجمالي للصفحة من خلال تنسيق الألوان، الخطوط، المسافات، وتوزيع العناصر لتتناسب مع مختلف الشاشات.</p>
+                </div>
+                <div class="sub-box">
+                    <h3>JavaScript (السلوك والتفاعل)</h3>
+                    <p>تضيف الحيوية والتفاعل للصفحة؛ مثل الاستجابة لنقرات المستخدم، تغيير النصوص ديناميكياً، والتحقق من البيانات.</p>
+                </div>
+            </div>
+
+            <!-- نموذج عملي تفاعلي يحقق نشاط الطالب الأول -->
+            <div class="demo-area">
+                <h3>تجربة عملية تفاعلية (HTML + CSS + JavaScript)</h3>
+                <!-- صورة توضيحية مدمجة تعمل مباشرة بدون الحاجة لملفات خارجية -->
+                <img class="demo-img" alt="مخطط تكامل تقنيات الويب" src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='600' height='130' viewBox='0 0 600 130'><rect width='600' height='130' rx='10' fill='%231e3a8a'/><text x='50%25' y='45%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Tahoma, sans-serif' font-size='20' font-weight='bold'>HTML (الهيكل) + CSS (التصميم) + JS (التفاعل)</text><text x='50%25' y='75%25' dominant-baseline='middle' text-anchor='middle' fill='%237dd3fc' font-family='Tahoma, sans-serif' font-size='15'>نموذج واجهة مستخدم حديثة سريعة الاستجابة</text></svg>">
+                
+                <p id="dynamic-text">الحالة الحالية: واجهة أولية قبل تطبيق التحسينات (اضغطي على الزر بالأسفل).</p>
+                <button class="btn-js" onclick="changeText()">اضغط لتطبيق تحسين JavaScript وتغيير النص</button>
+            </div>
+        </section>
+
+        <!-- السؤال 2: شخصية المستخدم والمخطط الهيكلي -->
+        <section class="card" id="ux">
+            <h2>2. دور شخصية المستخدم (User Persona) والمخطط الهيكلي (Wireframe)</h2>
+            <div class="grid-3">
+                <div class="sub-box">
+                    <h3>شخصية المستخدم (User Persona)</h3>
+                    <p>تمثيل افتراضي مبني على بيانات حقيقية للفئة المستهدفة؛ يساعد المصمم في فهم احتياجات المستخدمين، أهدافهم، والمشكلات التي تواجههم لتصميم واجهة تلبي توقعاتهم بدقة.</p>
+                </div>
+                <div class="sub-box">
+                    <h3>المخطط الهيكلي (Wireframe)</h3>
+                    <p>رسم تخطيطي أولي (بسيط بالأبيض والأسود) يحدد أماكن القوائم، الأزرار، والمحتوى قبل البدء بالبرمجة؛ مما يسهل اختبار سهولة التنقل وتوفير الوقت والجهد.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- السؤال 3 + نشاط الطالب الثالث: مبادئ CRAP -->
+        <section class="card" id="crap">
+            <h2>3. أثر تطبيق مبادئ CRAP الأربعة في الشكل البصري وسهولة الاستخدام</h2>
+            <p>تطبيق هذه المبادئ يجعل الصفحة مريحة بصرياً ويسهّل على الزائر الوصول للمعلومة بسرعة:</p>
+            <div class="grid-4">
+                <div class="sub-box">
+                    <h3>التباين (Contrast)</h3>
+                    <p>استخدام ألوان وأحجام خطوط متباينة (مثل النص الداكن على خلفية فاتحة) لإبراز العناوين والأزرار المهمة وجذب الانتباه.</p>
+                </div>
+                <div class="sub-box">
+                    <h3>التكرار (Repetition)</h3>
+                    <p>توحيد نمط الألوان، الخطوط، وتصميم البطاقات في كامل الموقع؛ مما يعزز الهوية البصرية ويشعر المستخدم بالألفة.</p>
+                </div>
+                <div class="sub-box">
+                    <h3>المحاذاة (Alignment)</h3>
+                    <p>ترتيب النصوص والعناصر على خطوط محاذاة واضحة ومنظمة (يمين أو وسط) لمنع العشوائية وتسهيل القراءة السريعة.</p>
+                </div>
+                <div class="sub-box">
